@@ -5,10 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Writing Investment Memos - FINAN I Unit 10</title>
     <style>
-        @media print {
-            body { max-width: 100%; margin: 0.4in 0.5in; }
-        }
-
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
@@ -21,15 +17,16 @@
             padding: 50px 45px 60px 45px;
         }
 
+        /* Skip to content link */
         .skip-link {
             position: absolute;
-            top: -40px;
+            top: -100px;
             left: 0;
             background: #1F4E79;
             color: #ffffff;
-            padding: 8px 16px;
+            padding: 12px 24px;
             z-index: 100;
-            font-size: 0.95em;
+            font-weight: 600;
             text-decoration: underline;
         }
 
@@ -37,6 +34,7 @@
             top: 0;
         }
 
+        /* Screen reader only */
         .sr-only {
             position: absolute;
             width: 1px;
@@ -44,19 +42,24 @@
             padding: 0;
             margin: -1px;
             overflow: hidden;
-            clip: rect(0, 0, 0, 0);
+            clip: rect(0,0,0,0);
             white-space: nowrap;
             border: 0;
         }
 
-        *:focus-visible {
-            outline: 3px solid #1F4E79;
+        /* Focus styles */
+        :focus-visible {
+            outline: 2px solid #005fcc;
             outline-offset: 2px;
         }
 
         a {
             color: #2E75B6;
             text-decoration: underline;
+        }
+
+        a:hover {
+            color: #1F4E79;
         }
 
         header {
@@ -75,7 +78,7 @@
 
         .subtitle {
             font-size: 1.1em;
-            color: #545454;
+            color: #57534e;
             font-weight: 400;
             line-height: 1.5;
         }
@@ -149,10 +152,10 @@
             margin: 12px 0;
             font-size: 0.95em;
             line-height: 1.6;
-            border-left: 3px solid #059669;
+            border-left: 3px solid #047857;
         }
 
-        .good-example strong { color: #059669; }
+        .good-example strong { color: #047857; }
 
         .bad-example {
             background: #fef2f2;
@@ -161,10 +164,10 @@
             margin: 12px 0;
             font-size: 0.95em;
             line-height: 1.6;
-            border-left: 3px solid #dc2626;
+            border-left: 3px solid #b91c1c;
         }
 
-        .bad-example strong { color: #dc2626; }
+        .bad-example strong { color: #b91c1c; }
 
         .tip-box {
             background: #FFF8E1;
@@ -175,7 +178,7 @@
         }
 
         .tip-box h3 {
-            color: #8a6514;
+            color: #92600e;
             margin-top: 0;
         }
 
@@ -225,13 +228,16 @@
 
         footer {
             font-size: 0.9em;
-            color: #545454;
+            color: #57534e;
             margin-top: 40px;
             border-top: 2px solid #e8dfd1;
             padding-top: 16px;
         }
 
-        footer a { color: #2E75B6; }
+        footer a {
+            color: #2E75B6;
+            text-decoration: underline;
+        }
     </style>
 </head>
 <body>
@@ -244,10 +250,12 @@
 
 <main id="main-content">
 
+<section aria-label="Introduction">
 <div class="intro">
     <p>An investment memo is how analysts communicate a recommendation. Your audience is a portfolio manager or investment committee with limited time. Your job: make a clear argument, support it with specific data and charts, and acknowledge what could go wrong.</p>
-    <p>This resource covers three things: how to structure a memo, how to use numbers effectively, and how to build professional charts in Excel. The charts section is detailed because this is the first time you are creating data visualizations for a professional audience.</p>
+    <p>This resource covers three things: how to structure a memo, how to use numbers effectively, and how to build professional charts in Excel. The charts section is detailed because this is the first time you're creating data visualizations for a professional audience.</p>
 </div>
+</section>
 
 <!-- ===== PART 1: MEMO STRUCTURE ===== -->
 
@@ -261,16 +269,16 @@
         <caption class="sr-only">Investment memo sections, their purposes, and recommended lengths</caption>
         <tr><th scope="col">Section</th><th scope="col">What It Does</th><th scope="col">Length</th></tr>
         <tr><td><strong>Header</strong><br>(TO / FROM / DATE / RE)</td><td>Identifies the memo. The RE line names the company and your recommendation.</td><td>4 lines</td></tr>
-        <tr><td><strong>Opening Paragraph</strong></td><td>States BUY, HOLD, or SELL and the 1&ndash;2 strongest reasons why.</td><td>3&ndash;5 sentences</td></tr>
-        <tr><td><strong>Investment Thesis</strong><br>(numbered sub-sections)</td><td>Each section makes ONE argument supported by specific data points.</td><td>4&ndash;6 sections</td></tr>
-        <tr><td><strong>Key Risks</strong></td><td>What could make your recommendation wrong. Specific, not generic.</td><td>3&ndash;5 bullets</td></tr>
-        <tr><td><strong>Conclusion</strong></td><td>Restates recommendation with the strongest evidence. Bold the BUY/HOLD/SELL.</td><td>3&ndash;5 sentences</td></tr>
+        <tr><td><strong>Opening Paragraph</strong></td><td>States BUY, HOLD, or SELL and the 1-2 strongest reasons why.</td><td>3-5 sentences</td></tr>
+        <tr><td><strong>Investment Thesis</strong><br>(numbered sub-sections)</td><td>Each section makes ONE argument supported by specific data points.</td><td>4-6 sections</td></tr>
+        <tr><td><strong>Key Risks</strong></td><td>What could make your recommendation wrong. Specific, not generic.</td><td>3-5 bullets</td></tr>
+        <tr><td><strong>Conclusion</strong></td><td>Restates recommendation with the strongest evidence. Bold the BUY/HOLD/SELL.</td><td>3-5 sentences</td></tr>
     </table>
 </div>
 
-<div class="tip-box">
+<div class="tip-box" role="region" aria-label="The 10-second test tip">
     <h3>The 10-Second Test</h3>
-    <p>A reader should know your recommendation within 10 seconds of opening the memo. The RE line should name the company and the recommendation. The opening paragraph should state it again. If someone has to read past page one to find out whether you are saying BUY, HOLD, or SELL, the memo has failed.</p>
+    <p>A reader should know your recommendation within 10 seconds of opening the memo. The RE line should name the company and the recommendation. The opening paragraph should state it again. If someone has to read past page one to find out whether you're saying BUY, HOLD, or SELL, the memo has failed.</p>
 </div>
 
 <div class="section-box">
@@ -278,28 +286,28 @@
     <p>Specific numbers are what separate analysis from opinion. Every claim in your Investment Thesis should cite data from the workbook.</p>
 
     <div class="good-example">
-        <strong>Strong:</strong> &ldquo;Revenue grew 15.8% to $1,036M in 2023, recovering above the pre-pandemic level of $895M in 2019.&rdquo;
+        <strong>Strong:</strong> "Revenue grew 15.8% to $1,036M in 2023, recovering above the pre-pandemic level of $895M in 2019."
     </div>
 
     <div class="bad-example">
-        <strong>Weak:</strong> &ldquo;Revenue grew significantly over the period, showing strong recovery.&rdquo;
+        <strong>Weak:</strong> "Revenue grew significantly over the period, showing strong recovery."
     </div>
 
     <p>The first version tells the reader exactly what happened. The second could describe any company. Rules:</p>
     <ul>
-        <li><strong>Cite the figure and the year.</strong> &ldquo;$1,036M in 2023&rdquo; can be verified. &ldquo;Revenue grew&rdquo; cannot.</li>
-        <li><strong>Use comparisons.</strong> A number alone means nothing. &ldquo;Operating margin of 7.2%&rdquo; is a fact. &ldquo;Operating margin of 7.2%, down from 9.7% in 2022&rdquo; is an argument.</li>
-        <li><strong>Do not overload.</strong> Each thesis point should use 2&ndash;4 numbers. More than that and the reader loses the argument.</li>
+        <li><strong>Cite the figure and the year.</strong> "$1,036M in 2023" can be verified. "Revenue grew" cannot.</li>
+        <li><strong>Use comparisons.</strong> A number alone means nothing. "Operating margin of 7.2%" is a fact. "Operating margin of 7.2%, down from 9.7% in 2022" is an argument.</li>
+        <li><strong>Don't overload.</strong> Each thesis point should use 2-4 numbers. More than that and the reader loses the argument.</li>
     </ul>
 </div>
 
 <div class="section-box">
     <h3>Acknowledging Risks</h3>
-    <p>The Key Risks section is where many memos go wrong: either ignoring risks (looks naive) or listing so many that the reader wonders why you are recommending the investment at all.</p>
+    <p>The Key Risks section is where many memos go wrong: either ignoring risks (looks naive) or listing so many that the reader wonders why you're recommending the investment at all.</p>
     <ul>
-        <li><strong>Name risks specifically.</strong> &ldquo;Labor costs rose to 34% of revenue in 2023&rdquo; is a real risk. &ldquo;The company faces various challenges&rdquo; is filler.</li>
-        <li><strong>Explain why it does not change your view.</strong> &ldquo;While labor costs have risen, route expansion and revenue growth have more than offset the margin compression.&rdquo;</li>
-        <li><strong>3&ndash;5 risks.</strong> Fewer looks careless. More dilutes the important ones.</li>
+        <li><strong>Name risks specifically.</strong> "Labor costs rose to 34% of revenue in 2023" is a real risk. "The company faces various challenges" is filler.</li>
+        <li><strong>Explain why it doesn't change your view.</strong> "While labor costs have risen, route expansion and revenue growth have more than offset the margin compression."</li>
+        <li><strong>3-5 risks.</strong> Fewer looks careless. More dilutes the important ones.</li>
     </ul>
 </div>
 </section>
@@ -313,7 +321,7 @@
 
 <h3>Which Chart Type Should I Use?</h3>
 
-<p>The chart type depends on what you are trying to show. Here are the four types you will use most often:</p>
+<p>The chart type depends on what you're trying to show. Here are the four types you'll use most often:</p>
 
 <table>
     <caption class="sr-only">Chart types with best uses, examples, and when not to use</caption>
@@ -344,24 +352,24 @@
     </tr>
 </table>
 
-<div class="tip-box">
+<div class="tip-box" role="region" aria-label="Chart selection tip">
     <h3>Choosing a Chart for Your Memo</h3>
-    <p>Start from your argument, not from the data. Ask: &ldquo;What am I trying to prove?&rdquo; Then pick the chart that makes that point visually obvious.</p>
+    <p>Start from your argument, not from the data. Ask: "What am I trying to prove?" Then pick the chart that makes that point visually obvious.</p>
     <ul>
-        <li><strong>&ldquo;Revenue recovered from COVID&rdquo;</strong> &rarr; Line chart showing the dip and rebound</li>
-        <li><strong>&ldquo;Margins are declining&rdquo;</strong> &rarr; Bar chart of operating margin by year, so the downward pattern is clear</li>
-        <li><strong>&ldquo;Revenue is growing but margins are shrinking&rdquo;</strong> &rarr; Combo chart with revenue bars and margin line</li>
-        <li><strong>&ldquo;Labor costs are eating into profit&rdquo;</strong> &rarr; Clustered bar comparing labor costs vs. operating income by year</li>
+        <li><strong>"Revenue recovered from COVID"</strong> &#8594; Line chart showing the dip and rebound</li>
+        <li><strong>"Margins are declining"</strong> &#8594; Bar chart of operating margin by year, so the downward pattern is clear</li>
+        <li><strong>"Revenue is growing but margins are shrinking"</strong> &#8594; Combo chart with revenue bars and margin line</li>
+        <li><strong>"Labor costs are eating into profit"</strong> &#8594; Clustered bar comparing labor costs vs. operating income by year</li>
     </ul>
 </div>
 
 <h3>Step-by-Step: Creating a Chart in Excel</h3>
 
-<p>These instructions work in Excel for Mac, Excel for Windows, and Google Sheets (with minor differences noted). For additional help, see <a href="https://support.microsoft.com/en-us/office/create-a-chart-from-start-to-finish-0baf399e-dd61-4e18-8a73-b3fd5d5680c2" target="_blank" rel="noopener">Microsoft&rsquo;s official chart creation guide<span class="sr-only"> (opens in new tab)</span></a>.</p>
+<p>These instructions work in Excel for Mac, Excel for Windows, and Google Sheets (with minor differences noted). For additional help, see <a href="https://support.microsoft.com/en-us/office/create-a-chart-from-start-to-finish-0baf399e-dd61-4e18-8a73-b3fd5d5680c2" target="_blank" rel="noopener">Microsoft's official chart creation guide<span class="sr-only"> (opens in new tab)</span></a>.</p>
 
 <div class="step-box">
     <strong>Step 1: Set up your data.</strong>
-    <p>Charts need their source data in a simple table. If you are making a revenue line chart, you need two rows or columns: one for years, one for values. Example:</p>
+    <p>Charts need their source data in a simple table. If you're making a revenue line chart, you need two rows or columns: one for years, one for values. Example:</p>
     <table style="width: auto; margin: 10px 0;">
         <caption class="sr-only">Sample revenue data for chart creation</caption>
         <tr><td></td><th scope="col">2019</th><th scope="col">2020</th><th scope="col">2021</th><th scope="col">2022</th><th scope="col">2023</th></tr>
@@ -373,44 +381,44 @@
 <div class="step-box">
     <strong>Step 2: Select your data.</strong>
     <p>Click and drag to highlight all the cells in your data table, including the labels (years and metric names). The labels tell Excel what to put on the axes and in the legend.</p>
-    <p>Common mistake: selecting only the numbers without the labels. This produces a chart with &ldquo;Series 1&rdquo; instead of &ldquo;Revenue.&rdquo;</p>
+    <p>Common mistake: selecting only the numbers without the labels. This produces a chart with "Series 1" instead of "Revenue."</p>
 </div>
 
 <div class="step-box">
     <strong>Step 3: Insert the chart.</strong>
-    <p><strong>Excel (Mac/Windows):</strong> Go to the <strong>Insert</strong> tab in the ribbon. Click the chart type you want (Line, Column, Bar, etc.). Excel will show preview options. Click the one that matches what you are looking for.</p>
-    <p><strong>Google Sheets:</strong> Go to <strong>Insert &rarr; Chart</strong>. Sheets will auto-suggest a chart type. You can change it in the Chart Editor panel on the right.</p>
+    <p><strong>Excel (Mac/Windows):</strong> Go to the <strong>Insert</strong> tab in the ribbon. Click the chart type you want (Line, Column, Bar, etc.). Excel will show preview options. Click the one that matches what you're looking for.</p>
+    <p><strong>Google Sheets:</strong> Go to <strong>Insert &#8594; Chart</strong>. Sheets will auto-suggest a chart type. You can change it in the Chart Editor panel on the right.</p>
 </div>
 
 <div class="step-box">
     <strong>Step 4: Add a descriptive title.</strong>
-    <p>Click the chart title (or double-click &ldquo;Chart Title&rdquo; placeholder) and type a title that tells the reader what the chart shows. Be specific.</p>
-    <div class="good-example"><strong>Good:</strong> &ldquo;Skyline Airlines Total Revenue, 2019&ndash;2023 ($M)&rdquo;</div>
-    <div class="bad-example"><strong>Bad:</strong> &ldquo;Chart 1&rdquo; or &ldquo;Revenue&rdquo; or &ldquo;Financial Data&rdquo;</div>
+    <p>Click the chart title (or double-click "Chart Title" placeholder) and type a title that tells the reader what the chart shows. Be specific.</p>
+    <div class="good-example"><strong>Good:</strong> "Skyline Airlines Total Revenue, 2019-2023 ($M)"</div>
+    <div class="bad-example"><strong>Bad:</strong> "Chart 1" or "Revenue" or "Financial Data"</div>
 </div>
 
 <div class="step-box">
     <strong>Step 5: Label your axes.</strong>
     <p><strong>Excel:</strong> Click the chart. Click the green <strong>+</strong> button (Chart Elements) that appears at the top-right corner of the chart. Check <strong>Axis Titles</strong>. Click each axis title and type the label.</p>
-    <p><strong>Google Sheets:</strong> Double-click the chart &rarr; Chart Editor &rarr; Customize tab &rarr; Chart &amp; axis titles.</p>
-    <p>The Y-axis (vertical) should state the unit: &ldquo;$ Millions&rdquo; or &ldquo;Operating Margin %.&rdquo; The X-axis (horizontal) usually shows &ldquo;Year&rdquo; or is self-evident from the labels.</p>
+    <p><strong>Google Sheets:</strong> Double-click the chart &#8594; Chart Editor &#8594; Customize tab &#8594; Chart &amp; axis titles.</p>
+    <p>The Y-axis (vertical) should state the unit: "$ Millions" or "Operating Margin %". The X-axis (horizontal) usually shows "Year" or is self-evident from the labels.</p>
 </div>
 
 <div class="step-box">
     <strong>Step 6: Clean up the formatting.</strong>
     <ul>
-        <li><strong>Remove unnecessary gridlines:</strong> Click the <strong>+</strong> button, then uncheck Gridlines (or keep only horizontal gridlines for readability)</li>
+        <li><strong>Remove unnecessary gridlines:</strong> Click the <strong>+</strong> button &#8594; uncheck Gridlines (or keep only horizontal gridlines for readability)</li>
         <li><strong>Legend:</strong> Keep it only if you have 2+ data series. For a single line or bar series, delete the legend (the title already tells the reader what it is)</li>
         <li><strong>Font size:</strong> If the axis labels or title are tiny, click them and increase the font size. The chart will be embedded in a memo, so text should be readable at normal viewing size.</li>
-        <li><strong>Colors:</strong> Default Excel colors are fine. Avoid red/green combinations (colorblind readers cannot distinguish them). Use blue, orange, and gray as safe defaults.</li>
+        <li><strong>Colors:</strong> Default Excel colors are fine. Avoid red/green combinations (colorblind readers can't distinguish them). Use blue, orange, and gray as safe defaults.</li>
     </ul>
 </div>
 
 <div class="step-box">
     <strong>Step 7: Copy into your memo.</strong>
-    <p><strong>For Word:</strong> Click the chart in Excel, then Copy (Ctrl+C / Cmd+C), then Paste into your Word document (Ctrl+V / Cmd+V). It will paste as an image.</p>
-    <p><strong>For Google Docs:</strong> Right-click the chart, then select &ldquo;Copy chart,&rdquo; then Paste into your Doc. Alternatively, use Insert &rarr; Image &rarr; paste a screenshot.</p>
-    <p>Place the chart near the thesis point it supports. Reference it in your text: &ldquo;As shown in Figure 1, revenue recovered to $1,036M by 2023.&rdquo;</p>
+    <p><strong>For Word:</strong> Click the chart in Excel &#8594; Copy (Ctrl+C / Cmd+C) &#8594; Paste into your Word document (Ctrl+V / Cmd+V). It will paste as an image.</p>
+    <p><strong>For Google Docs:</strong> Right-click the chart &#8594; "Copy chart" &#8594; Paste into your Doc. Alternatively, use Insert &#8594; Image &#8594; paste a screenshot.</p>
+    <p>Place the chart near the thesis point it supports. Reference it in your text: "As shown in Figure 1, revenue recovered to $1,036M by 2023."</p>
 </div>
 
 <h3>Troubleshooting Common Chart Problems</h3>
@@ -421,12 +429,12 @@
     <tr>
         <td><strong>Data is in the wrong orientation</strong></td>
         <td>Years appear as legend entries instead of on the X-axis, or each year is a separate line</td>
-        <td><strong>Excel:</strong> Right-click the chart, then &ldquo;Select Data,&rdquo; then click &ldquo;Switch Row/Column.&rdquo; <strong>Sheets:</strong> Chart Editor &rarr; Setup tab &rarr; toggle &ldquo;Switch rows/columns&rdquo;</td>
+        <td><strong>Excel:</strong> Right-click the chart &#8594; "Select Data" &#8594; click "Switch Row/Column." <strong>Sheets:</strong> Chart Editor &#8594; Setup tab &#8594; toggle "Switch rows/columns"</td>
     </tr>
     <tr>
-        <td><strong>&ldquo;Series 1&rdquo; instead of a real label</strong></td>
-        <td>The legend or axis says &ldquo;Series 1&rdquo; instead of &ldquo;Revenue&rdquo;</td>
-        <td>You did not include the labels when selecting data. Re-select including the header row/column, or right-click the series, then &ldquo;Select Data,&rdquo; then Edit the series name</td>
+        <td><strong>"Series 1" instead of a real label</strong></td>
+        <td>The legend or axis says "Series 1" instead of "Revenue"</td>
+        <td>You didn't include the labels when selecting data. Re-select including the header row/column, or right-click the series &#8594; "Select Data" &#8594; Edit the series name</td>
     </tr>
     <tr>
         <td><strong>Negative values mess up the chart</strong></td>
@@ -436,12 +444,12 @@
     <tr>
         <td><strong>Y-axis starts at a weird number</strong></td>
         <td>Axis starts at 300 instead of 0, making small changes look dramatic</td>
-        <td>Right-click the Y-axis, then &ldquo;Format Axis,&rdquo; then set Minimum to 0. (Exception: percentage charts where the range is narrow, like 5%&ndash;15%, can use a non-zero starting point)</td>
+        <td>Right-click the Y-axis &#8594; "Format Axis" &#8594; set Minimum to 0. (Exception: percentage charts where the range is narrow, like 5%-15%, can use a non-zero starting point)</td>
     </tr>
     <tr>
         <td><strong>Too many gridlines</strong></td>
         <td>Chart looks like graph paper</td>
-        <td>Click chart, then the <strong>+</strong> button, then uncheck &ldquo;Gridlines&rdquo; or click a gridline and press Delete</td>
+        <td>Click chart &#8594; <strong>+</strong> button &#8594; uncheck "Gridlines" or click a gridline and press Delete</td>
     </tr>
     <tr>
         <td><strong>Chart is too small to read</strong></td>
@@ -453,14 +461,14 @@
 <h3>What Makes a Chart Good vs. Bad</h3>
 
 <div class="good-example">
-    <strong>Good chart:</strong> Titled &ldquo;Skyline Airlines Revenue and Operating Income, 2019&ndash;2023.&rdquo; Y-axis labeled &ldquo;$ Millions.&rdquo; Two clean lines, one for revenue (blue, going up) and one for operating income (orange, volatile). Legend identifies both lines. Referenced in the memo: &ldquo;As shown in Figure 1, while revenue recovered to pre-pandemic levels, operating income remains below its 2019 peak.&rdquo;
+    <strong>Good chart:</strong> Titled "Skyline Airlines Revenue and Operating Income, 2019-2023." Y-axis labeled "$ Millions." Two clean lines, one for revenue (blue, going up) and one for operating income (orange, volatile). Legend identifies both lines. Referenced in the memo: "As shown in Figure 1, while revenue recovered to pre-pandemic levels, operating income remains below its 2019 peak."
 </div>
 
 <div class="bad-example">
-    <strong>Bad chart:</strong> Titled &ldquo;Chart 1.&rdquo; No axis labels. Five different colored bars with no legend. Numbers too small to read. Not referenced anywhere in the memo text. The reader has to figure out what it is showing and why it is there.
+    <strong>Bad chart:</strong> Titled "Chart 1." No axis labels. Five different colored bars with no legend. Numbers too small to read. Not referenced anywhere in the memo text. The reader has to figure out what it's showing and why it's there.
 </div>
 
-<p><strong>The fundamental rule:</strong> A chart is evidence for a specific argument. If you cannot point to a sentence in your memo that the chart supports, the chart should not be there.</p>
+<p><strong>The fundamental rule:</strong> A chart is evidence for a specific argument. If you can't point to a sentence in your memo that the chart supports, the chart shouldn't be there.</p>
 </section>
 
 <!-- ===== PART 3: COMMON MISTAKES ===== -->
@@ -478,8 +486,8 @@
     </tr>
     <tr>
         <td><strong>Vague language</strong></td>
-        <td>&ldquo;Strong growth&rdquo; with no numbers</td>
-        <td>Replace every &ldquo;strong/significant&rdquo; with a specific figure</td>
+        <td>"Strong growth" with no numbers</td>
+        <td>Replace every "strong/significant" with a specific figure</td>
     </tr>
     <tr>
         <td><strong>Disconnected charts</strong></td>
@@ -488,13 +496,13 @@
     </tr>
     <tr>
         <td><strong>Listing facts without arguing</strong></td>
-        <td>&ldquo;Revenue was $1,036M. Net income was $50M. Debt was $423M.&rdquo;</td>
-        <td>Connect facts to your thesis: &ldquo;Revenue reached $1,036M, surpassing pre-pandemic levels, which supports our growth thesis&rdquo;</td>
+        <td>"Revenue was $1,036M. Net income was $50M. Debt was $423M."</td>
+        <td>Connect facts to your thesis: "Revenue reached $1,036M, surpassing pre-pandemic levels, which supports our growth thesis"</td>
     </tr>
     <tr>
         <td><strong>Ignoring counterevidence</strong></td>
         <td>A BUY memo that never mentions declining margins</td>
-        <td>Address negative data in Key Risks and explain why it does not change your recommendation</td>
+        <td>Address negative data in Key Risks and explain why it doesn't change your recommendation</td>
     </tr>
     <tr>
         <td><strong>Charts without labels</strong></td>
